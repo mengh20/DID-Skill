@@ -1,0 +1,40 @@
+{
+  "evaluation_design": {
+    "aa_period": ["2025-01-01", "2025-01-14"],
+    "ab_period": ["2025-01-15", "2025-01-30"]
+  },
+  "metric_info": [
+    {
+      "name": "订单量",
+      "type": "原子指标",
+      "field": "order_count"
+    },
+    {
+      "name": "收入",
+      "type": "原子指标",
+      "field": "revenue"
+    },
+    {
+      "name": "客单价",
+      "type": "复合指标",
+      "field": {"nume": "revenue", "deno": "order_count"}
+    }
+  ],
+  "column_mapping": {
+    "id_column": "city_id",
+    "treatment_indicator_column": "treatment",
+    "date_column": "date"
+  },
+  "data": "example_data.csv",
+  "covariates": {
+    "numeric": ["temperature", "humidity"],
+    "categorical": ["weather"]
+  },
+  "background": {
+    "treated_unit_info": "前20个城市（city_id 1~20）",
+    "control_units_info": "后30个城市（city_id 21~50）",
+    "business_background": "评估2025年1月15日上线的城市新政策对业务指标的影响",
+    "business_objective": "量化政策干预的因果效应，支持后续运营决策",
+    "policy_change": "2025年1月15日起实施新政策"
+  }
+}
